@@ -1,0 +1,42 @@
+name: Sileo source
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - SupaLookin/Live/Resources/org.supacode.app.lookin.splkhid.deb
+      - Docs/Images/icon.png
+      - Scripts/build-sileo-source.sh
+      - .github/workflows/sileo-source.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: macos-26
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build the source
+        run: Scripts/build-sileo-source.sh
+
+      - name: Upload the source
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/sileo-source
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

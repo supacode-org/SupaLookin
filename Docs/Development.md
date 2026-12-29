@@ -178,6 +178,12 @@ Scripts/build-xcframework.sh
 JailbreakHelper/build.sh
 ```
 
+**Build the Sileo source.** This writes the site that offers the helper to `build/sileo-source`. `sileo-source.yml` deploys it to GitHub Pages when the helper's package changes on `master`:
+
+```bash
+Scripts/build-sileo-source.sh
+```
+
 **Add user-facing text.** Add the string to both `en.lproj` and `zh-Hans.lproj`.
 
 ## Releases

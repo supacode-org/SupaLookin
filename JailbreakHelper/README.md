@@ -10,19 +10,25 @@ It supports rootless jailbreaks such as Dopamine (iOS 15 or later).
 JailbreakHelper/build.sh
 ```
 
-The package is written to `JailbreakHelper/build/org.supacode.app.lookin.splkhid.deb`. A copy also goes to `SupaLookin/Live/Resources/`, which the app bundles; commit it with the helper's source. The build needs Xcode's iPhoneOS SDK; it doesn't need Theos.
+The package is written to `JailbreakHelper/build/org.supacode.app.lookin.splkhid.deb`. A copy also goes to `SupaLookin/Live/Resources/`, which the app bundles; commit it with the helper's source. Raise `Version` in `control` when the helper changes, or Sileo won't offer the update. The build needs Xcode's iPhoneOS SDK; it doesn't need Theos.
 
 ## Install
 
-In Live Control, the "Need help?" link at the bottom left opens "Operating Devices". There, "Copy Package to Device" puts the package, which is bundled with the app, into `/var/mobile/Media/SupaLookin/`, and the sheet gives the install command with a copy button. "Check This Device" then tells whether the device can be operated.
+**From Sileo**, which also keeps it up to date, add this source and install SupaLookin Helper:
 
-By hand, copy the package to the device and install it as root, for example over SSH:
+```
+https://supacode-org.github.io/SupaLookin/
+```
+
+**From Supa Lookin:** In Live Control, the "Need help?" link at the bottom left opens "Operating Devices". There, "Copy Package to Device" puts the package, which is bundled with the app, into `/var/mobile/Media/SupaLookin/`, and the sheet gives the install command with a copy button. "Check This Device" then tells whether the device can be operated.
+
+**By hand**, copy the package to the device and install it as root, for example over SSH:
 
 ```sh
 sudo dpkg -i org.supacode.app.lookin.splkhid.deb
 ```
 
-Sileo or Filza can install it too. To remove it, use `sudo dpkg -r org.supacode.app.lookin.splkhid`.
+Filza can install the file too. To remove the helper, use Sileo or `sudo dpkg -r org.supacode.app.lookin.splkhid`.
 
 ## What it does on the device
 
