@@ -1,0 +1,9 @@
+Package: org.supacode.app.lookin.loader
+Name: SupaLookin Loader
+Version: 0.0.0
+Architecture: iphoneos-arm64
+Description: Loads SPLKServer into the apps you pick, so Supa Lookin on your Mac can inspect them.
+Maintainer: Weirui Kong
+Author: Weirui Kong
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), com.opa334.altlist, preferenceloader

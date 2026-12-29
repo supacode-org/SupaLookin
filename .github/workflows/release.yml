@@ -33,6 +33,13 @@ jobs:
           grep -q "SPLK_SERVER_READABLE_VERSION = @\"${NEW_VERSION}\";" "$DEFINES"
           echo "new_version=${NEW_VERSION}" >> "$GITHUB_OUTPUT"
 
+      # Before the tag, so a failed download doesn't leave a version without a release.
+      - name: Set up Theos
+        run: |
+          set -euo pipefail
+          brew install ldid
+          Scripts/setup-theos.sh
+
       - name: Commit and tag
         run: |
           set -euo pipefail
@@ -63,6 +70,13 @@ jobs:
           CHECKSUM=$(Scripts/build-xcframework.sh | tail -n 1)
           echo "checksum=${CHECKSUM}" >> "$GITHUB_OUTPUT"
 
+      - name: Build SupaLookin Loader
+        id: loader
+        run: |
+          set -euo pipefail
+          DEB=$(Scripts/build-loader.sh | tail -n 1)
+          echo "deb=${DEB}" >> "$GITHUB_OUTPUT"
+
       - name: Package DMG
         id: dmg
         run: |
@@ -85,6 +99,7 @@ jobs:
           VERSION="${{ steps.bump.outputs.new_version }}"
           DMG_NAME="${{ steps.dmg.outputs.dmg_name }}"
           CHECKSUM="${{ steps.xcframework.outputs.checksum }}"
+          LOADER_DEB="${{ steps.loader.outputs.deb }}"
           XCFRAMEWORK_ZIP="build/xcframework/SPLKServer.xcframework.zip"
           NOTES_FILE="release-notes.md"
           cat > "$NOTES_FILE" <<EOF
@@ -113,7 +128,11 @@ jobs:
               checksum: "${CHECKSUM}"
           )
           \`\`\`
+
+          ## SupaLookin Loader
+
+          For rootless jailbreaks on iOS 15 or later: loads SPLKServer into the apps you pick in Settings. Install it from Sileo with the source https://supacode-org.github.io/SupaLookin/, which also provides updates.
           EOF
-          gh release create "v${VERSION}" "$DMG_NAME" "$XCFRAMEWORK_ZIP" \
+          gh release create "v${VERSION}" "$DMG_NAME" "$XCFRAMEWORK_ZIP" "$LOADER_DEB" \
             --title "v${VERSION}" \
             --notes-file "$NOTES_FILE"

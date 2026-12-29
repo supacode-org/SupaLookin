@@ -40,6 +40,7 @@ Your build shares its preferences and its MCP port with an installed Supa Lookin
 | `Package.swift` | Builds `Sources/`, for the app, the framework, SPLK Chat and the tests. Not for other apps to depend on. |
 | `Demo/SPLKChat/` | The demo iOS app |
 | `JailbreakHelper/` | The helper that operates jailbroken devices |
+| `JailbreakLoader/` | The tweak that loads SPLKServer into apps on jailbroken devices |
 | `Scripts/` | Building the framework, generating the protocol, end-to-end tests |
 | `spec/` | The design documents behind every larger change |
 | `Docs/` | This documentation |
@@ -178,10 +179,18 @@ Scripts/build-xcframework.sh
 JailbreakHelper/build.sh
 ```
 
-**Build the Sileo source.** This writes the site that offers the helper to `build/sileo-source`. `sileo-source.yml` deploys it to GitHub Pages when the helper's package changes on `master`:
+**Build SupaLookin Loader.** This packages the framework built above, and writes the package to `build/loader`. `setup-theos.sh` is needed once, and installs Theos in `~/theos`:
 
 ```bash
-Scripts/build-sileo-source.sh
+brew install ldid
+Scripts/setup-theos.sh
+Scripts/build-loader.sh
+```
+
+**Build the Sileo source.** This writes the site that offers the helper, and the packages given to it, to `build/sileo-source`. `sileo-source.yml` deploys it to GitHub Pages after each release, and when the helper's package changes on `master`:
+
+```bash
+Scripts/build-sileo-source.sh build/loader/*.deb
 ```
 
 **Add user-facing text.** Add the string to both `en.lproj` and `zh-Hans.lproj`.
@@ -192,8 +201,8 @@ Every push to `master` releases a new version. `release.yml`:
 
 1. raises the patch version of the app and SPLKServer together, commits it and tags it;
 2. builds the app, signed ad hoc, and packs it into a DMG;
-3. builds `SPLKServer.xcframework.zip`;
-4. publishes a GitHub release with both, and the framework's checksum in its notes.
+3. builds `SPLKServer.xcframework.zip`, and SupaLookin Loader's package from it;
+4. publishes a GitHub release with all three, and the framework's checksum in its notes.
 
 So pull after pushing: the version bump is a new commit on `master`.
 

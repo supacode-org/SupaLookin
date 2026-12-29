@@ -43,3 +43,7 @@ Sileo offers an update only when the version rises, so a changed helper needs a 
 The workflow runs on `ubuntu-24.04`, since deploying a few static files shouldn't wait for a macOS runner. `Scripts/build-sileo-source.sh` is a bash script that uses only tools found on both macOS and Ubuntu.
 
 Neither resizes images the same way, so the source's icon is committed at its final size, 180 × 180, as `JailbreakHelper/CydiaIcon.png`. A change to that file deploys the source, in place of `Docs/Images/icon.png`.
+
+## Update: SupaLookin Loader (see `20261229-supalookin-loader.md`)
+
+The source also offers SupaLookin Loader. Its package comes from the latest GitHub release, so the workflow also runs after each successful release. `Scripts/build-sileo-source.sh` takes such packages as arguments.

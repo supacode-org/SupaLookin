@@ -87,6 +87,7 @@ Don't have an app handy? Try [SPLK Chat](Demo/SPLKChat/README.md), the demo app 
 | [Integrating SPLKServer](Docs/Integration.md) | Setup, Release builds, hooks, troubleshooting |
 | [MCP Server](Docs/MCP.md) | Connecting AI agents and available tools |
 | [Developing](Docs/Development.md) | Building, architecture, tests, releases |
+| [SupaLookin Loader](JailbreakLoader/README.md) | Inspecting any app on jailbroken devices |
 | [SupaLookin Helper](JailbreakHelper/README.md) | Operating jailbroken devices |
 
 Found a bug or have a suggestion? [Open an issue](https://github.com/supacode-org/SupaLookin/issues).
@@ -99,3 +100,5 @@ Found a bug or have a suggestion? [Open an issue](https://github.com/supacode-or
 ## Acknowledgements
 
 Supa Lookin is built on the shoulders of [Lookin](https://github.com/hughkli/Lookin) by Li Kai and [LookinServer](https://github.com/QMUI/LookinServer) by the QMUI team. Thank you for creating and open-sourcing them.
+
+[SupaLookin Loader](JailbreakLoader) is based on [LookinLoader2](https://github.com/masterKing/LookinLoader2) by masterKing, used under the BSD 3-Clause License.

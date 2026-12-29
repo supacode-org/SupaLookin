@@ -8,6 +8,10 @@ on:
       - JailbreakHelper/CydiaIcon.png
       - Scripts/build-sileo-source.sh
       - .github/workflows/sileo-source.yml
+  # Releases made with the workflow token don't trigger a release event.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +25,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -30,7 +35,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build the source
-        run: Scripts/build-sileo-source.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/loader
+          ASSETS=$(gh release view --json assets --jq '.assets[].name')
+          if grep -q '\.deb$' <<< "$ASSETS"; then
+            gh release download --pattern '*.deb' --dir build/loader
+          fi
+          Scripts/build-sileo-source.sh build/loader/*.deb
 
       - name: Upload the source
         uses: actions/upload-pages-artifact@v5
