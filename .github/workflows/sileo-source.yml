@@ -5,7 +5,7 @@ on:
     branches: [master]
     paths:
       - SupaLookin/Live/Resources/org.supacode.app.lookin.splkhid.deb
-      - Docs/Images/icon.png
+      - JailbreakHelper/CydiaIcon.png
       - Scripts/build-sileo-source.sh
       - .github/workflows/sileo-source.yml
   workflow_dispatch:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: macos-26
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

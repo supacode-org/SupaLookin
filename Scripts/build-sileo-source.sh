@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/bash
 #
 #  build-sileo-source.sh
 #  SupaLookin
@@ -6,18 +6,19 @@
 #  Created by Weirui Kong on 2026/12/29.
 #
 # Writes the Sileo source that offers the SupaLookin Helper to build/sileo-source. See spec/20261229-sileo-source.md.
+# It runs on Linux in the workflow, so it sticks to tools that both macOS and Ubuntu have.
 
 set -euo pipefail
 
-ROOT="${0:A:h:h}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/build/sileo-source"
 DEB="$ROOT/SupaLookin/Live/Resources/org.supacode.app.lookin.splkhid.deb"
 URL="https://supacode-org.github.io/SupaLookin/"
 
 CONTROL="$(ar -p "$DEB" control.tar.gz | tar -xzOf - ./control)"
-field() { print -r -- "$CONTROL" | sed -n "s/^$1: //p" }
-size() { stat -f %z "$1" }
-sha256() { shasum -a 256 "$1" | cut -d ' ' -f 1 }
+field() { sed -n "s/^$1: //p" <<< "$CONTROL"; }
+size() { wc -c < "$1" | tr -d ' '; }
+sha256() { shasum -a 256 "$1" | cut -d ' ' -f 1; }
 
 ARCHITECTURE="$(field Architecture)"
 FILENAME="debs/$(field Package)_$(field Version)_$ARCHITECTURE.deb"
@@ -26,7 +27,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/debs"
 cd "$OUT"
 cp "$DEB" "$FILENAME"
-sips -z 180 180 "$ROOT/Docs/Images/icon.png" --out CydiaIcon.png > /dev/null
+cp "$ROOT/JailbreakHelper/CydiaIcon.png" .
 
 cat > Packages <<END
 $CONTROL
@@ -70,4 +71,4 @@ cat > index.html <<END
 </html>
 END
 
-print "$OUT"
+echo "$OUT"

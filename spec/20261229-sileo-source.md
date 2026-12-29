@@ -37,3 +37,9 @@ Sileo offers an update only when the version rises, so a changed helper needs a 
 - The sizes and hashes in `Release` and `Packages` match the files, and `Packages.gz` unpacks to `Packages`.
 - The package in `debs/` is identical to the bundled one.
 - After deploying, the source's files are served, and on a rootless jailbreak Sileo adds the source and installs the helper.
+
+## Update: built on Linux
+
+The workflow runs on `ubuntu-24.04`, since deploying a few static files shouldn't wait for a macOS runner. `Scripts/build-sileo-source.sh` is a bash script that uses only tools found on both macOS and Ubuntu.
+
+Neither resizes images the same way, so the source's icon is committed at its final size, 180 × 180, as `JailbreakHelper/CydiaIcon.png`. A change to that file deploys the source, in place of `Docs/Images/icon.png`.
