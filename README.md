@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/weirui-kong/SupaLookin/releases/latest"><img src="https://img.shields.io/github/v/release/weirui-kong/SupaLookin" alt="Latest release"></a>
-  <a href="https://github.com/weirui-kong/SupaLookin/actions/workflows/ci.yml"><img src="https://github.com/weirui-kong/SupaLookin/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/supacode-org/SupaLookin/releases/latest"><img src="https://img.shields.io/github/v/release/supacode-org/SupaLookin" alt="Latest release"></a>
+  <a href="https://github.com/supacode-org/SupaLookin/actions/workflows/ci.yml"><img src="https://github.com/supacode-org/SupaLookin/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-blue" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/iOS-15%2B-blue" alt="iOS 15 or later">
 </p>
@@ -51,7 +51,7 @@ The built-in MCP server runs alongside the app. Click **Copy Command** in Settin
 
 ### 1. Install the Mac app
 
-1. Download `Supa.Lookin-<version>.dmg` from the [latest release](https://github.com/weirui-kong/SupaLookin/releases/latest) and drag **Supa Lookin** to Applications.
+1. Download `Supa.Lookin-<version>.dmg` from the [latest release](https://github.com/supacode-org/SupaLookin/releases/latest) and drag **Supa Lookin** to Applications.
 2. Because the app isn't notarized, macOS may report it as damaged. If you downloaded it from this repository's releases, clear the quarantine attribute and reopen it:
 
    ```bash
@@ -89,7 +89,7 @@ Don't have an app handy? Try [SPLK Chat](Demo/SPLKChat/README.md), the demo app 
 | [Developing](Docs/Development.md) | Building, architecture, tests, releases |
 | [SupaLookin Helper](JailbreakHelper/README.md) | Operating jailbroken devices |
 
-Found a bug or have a suggestion? [Open an issue](https://github.com/weirui-kong/SupaLookin/issues).
+Found a bug or have a suggestion? [Open an issue](https://github.com/supacode-org/SupaLookin/issues).
 
 ## License
 

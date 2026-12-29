@@ -164,7 +164,7 @@ Open **Supa Lookin › Settings…** (⌘,).
 
 ## Updating the app
 
-Download new versions from the [releases page](https://github.com/weirui-kong/SupaLookin/releases/latest) and replace the app.
+Download new versions from the [releases page](https://github.com/supacode-org/SupaLookin/releases/latest) and replace the app.
 
 > [!WARNING]
 > **Check for Updates…** doesn't find new versions of Supa Lookin yet. It still reads the original Lookin's update feed.

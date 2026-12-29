@@ -171,7 +171,7 @@
                             <menuItem title="Download SPLKServer.xcframework" id="tzW-YO-PTy">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                             </menuItem>
-                            <menuItem title="https://github.com/weirui-kong/SupaLookin/releases/latest" tag="67" id="B9m-qb-e0j">
+                            <menuItem title="https://github.com/supacode-org/SupaLookin/releases/latest" tag="67" id="B9m-qb-e0j">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="Q9p-dn-YRK"/>
@@ -212,7 +212,7 @@
                                         <menuItem title="https://github.com/hughkli/Lookin/issues" tag="62" id="gGJ-eo-aDM">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                         </menuItem>
-                                        <menuItem title="https://github.com/weirui-kong/SupaLookin/issues" tag="63" id="jcR-PK-iVE">
+                                        <menuItem title="https://github.com/supacode-org/SupaLookin/issues" tag="63" id="jcR-PK-iVE">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="5sm-PB-Pq7"/>

@@ -486,7 +486,7 @@ final class SPLKStaticWindowController: SPLKWindowController, NSToolbarDelegate,
                 menu.addItem(menuItem)
 
                 let historyItem = NSMenuItem(title: NSLocalizedString("Check out version updates on GitHub…", comment: "")) { _ in
-                    NSWorkspace.shared.open(URL(string: "https://github.com/weirui-kong/SupaLookin/releases")!)
+                    NSWorkspace.shared.open(URL(string: "https://github.com/supacode-org/SupaLookin/releases")!)
                 }
                 historyItem.image = NSImage(size: NSSize(width: 18, height: 1))
                 menu.addItem(historyItem)

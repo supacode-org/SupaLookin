@@ -3,7 +3,7 @@
 SPLKServer is the framework that lets [Supa Lookin](../README.md) inspect an iOS app. You embed it and it starts by itself: there is nothing to import, call or configure.
 
 - **Requires** iOS 15 or later, UIKit or SwiftUI, on a simulator or a device.
-- **Ships as** `SPLKServer.xcframework.zip` with every [release](https://github.com/weirui-kong/SupaLookin/releases/latest), prebuilt for iOS and the iOS Simulator. Everything it uses is linked in.
+- **Ships as** `SPLKServer.xcframework.zip` with every [release](https://github.com/supacode-org/SupaLookin/releases/latest), prebuilt for iOS and the iOS Simulator. Everything it uses is linked in.
 
 > [!WARNING]
 > SPLKServer runs in any build it's in, uses private iOS APIs, and lets the Mac read and change your app. Keep it out of the builds you ship. See [Keep it out of Release builds](#keep-it-out-of-release-builds).
@@ -12,7 +12,7 @@ SPLKServer is the framework that lets [Supa Lookin](../README.md) inspect an iOS
 
 ### Directly
 
-1. Download `SPLKServer.xcframework.zip` from the [latest release](https://github.com/weirui-kong/SupaLookin/releases/latest) and unzip it.
+1. Download `SPLKServer.xcframework.zip` from the [latest release](https://github.com/supacode-org/SupaLookin/releases/latest) and unzip it.
 2. Drag `SPLKServer.xcframework` into your Xcode project.
 3. In your app target's **General › Frameworks, Libraries, and Embedded Content**, set it to **Embed & Sign**.
 
@@ -32,7 +32,7 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "SPLKServer",
-            url: "https://github.com/weirui-kong/SupaLookin/releases/download/v<version>/SPLKServer.xcframework.zip",
+            url: "https://github.com/supacode-org/SupaLookin/releases/download/v<version>/SPLKServer.xcframework.zip",
             checksum: "<checksum>"
         ),
     ]

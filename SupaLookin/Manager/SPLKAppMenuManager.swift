@@ -150,7 +150,7 @@ final class SPLKAppMenuManager: NSObject, NSMenuDelegate {
             Self.open("https://github.com/hughkli/Lookin")
         }
         sourceCodeMenu?.item(withTag: kTag_SPLKServerGitHub)?.onAction { _ in
-            Self.open("https://github.com/weirui-kong/SupaLookin")
+            Self.open("https://github.com/supacode-org/SupaLookin")
         }
 
         let issuesMenu = menu_help?.item(withTag: kTag_ReportIssues)?.submenu
@@ -158,17 +158,17 @@ final class SPLKAppMenuManager: NSObject, NSMenuDelegate {
             Self.open("https://github.com/hughkli/Lookin/issues")
         }
         issuesMenu?.item(withTag: kTag_SPLKServerGitHubIssues)?.onAction { _ in
-            Self.open("https://github.com/weirui-kong/SupaLookin/issues")
+            Self.open("https://github.com/supacode-org/SupaLookin/issues")
         }
         issuesMenu?.item(withTag: kTag_Weibo)?.onAction { _ in
             Self.open("https://weibo.com/234885306")
         }
 
         menu_help?.item(withTag: kTag_DownloadXCFramework)?.onAction { _ in
-            Self.open("https://github.com/weirui-kong/SupaLookin/releases/latest")
+            Self.open("https://github.com/supacode-org/SupaLookin/releases/latest")
         }
         menu_help?.item(withTag: kTag_MoreIntegrationGuide)?.onAction { _ in
-            Self.open("https://github.com/weirui-kong/SupaLookin#readme")
+            Self.open("https://github.com/supacode-org/SupaLookin#readme")
         }
         menu_help?.item(withTag: kTag_Jobs)?.onAction { _ in
             Self.open("https://bytedance.feishu.cn/docx/SAcgdoQuAouyXAxAqy8cmrT2n4b")
